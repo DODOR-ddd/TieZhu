@@ -1,10 +1,10 @@
-# 贴祝 · 非官方 1.1.1-beta4 ARM64
+# 贴祝 · 非官方 1.1.1-beta5 ARM64
 
 个人非商业实验版，使用 [NeroNet 2.3.3](https://github.com/RinkaSK/NeroNet)。本项目与腾讯、NeroNet 项目组及 Termux 均无官方关系。只在你自己的设备和账号上使用。
 
 ## 安装与使用
 
-只需要安装 TieZhu-1.1.1-beta4-arm64.apk。Android 8.0 或更高版本，64 位 ARM。建议预留 4 GB 空间并使用 Wi-Fi。如果正在使用上一版的外部 Termux 环境，先停止其中的服务，避免重复登录。新版不会访问或删除外部 Termux 文件。
+只需要安装 TieZhu-1.1.1-beta5-arm64.apk。Android 8.0 或更高版本，64 位 ARM。建议预留 4 GB 空间并使用 Wi-Fi。如果正在使用上一版的外部 Termux 环境，先停止其中的服务，避免重复登录。新版不会访问或删除外部 Termux 文件。
 
 1. 打开贴祝，先阅读使用须知、隐私说明和许可协议，点击「准备扫码登录」并确认。首次下载 Ubuntu 和 Linux QQ，两个安装文件合计约 240 MB，另需下载 Ubuntu 依赖。通知权限方便从通知栏停止服务。安卓 12 以上请在开发者选项里关闭「停用子进程限制」，并在电池设置里允许贴祝后台运行，否则 Linux QQ 的子进程会被系统结束。
 2. 等待本机生成 Linux QQ 登录二维码。同一部手机的 QQ 相册扫码会被拒绝；请用另一台设备（电脑/平板/手机）与手机连同一个 Wi-Fi，在浏览器打开贴祝显示的临时局域网地址显示二维码，再用手机 QQ 的相机扫码确认；也可以截图后发到自己的另一块屏幕显示，或直接用另一台设备的 QQ 相机扫手机屏幕。临时地址带随机令牌，只提供当前登录二维码，登录或停止后关闭。二维码和地址请勿转发。相关局域网地址只用于本次登录，不要把它暴露到公网。
@@ -41,16 +41,22 @@ bash tests/test.sh
 
 tests/test.sh 仅使用回环模拟服务，验证账号、选群和贴祝请求等。可传入两个绝对路径，分别对应 Ubuntu Base tgz 和 Linux QQ deb，额外验证哈希及解压。tests/check_payload.py 检查正式 APK、许可、原生文件、安装修改及延迟启动时的脚本行为。测试不登录真实账号。
 
-## 1.1.1-beta4 测试范围
+## 1.1.1-beta5 测试范围
 
 - 已安装的环境复用原有配置。优先等待 QQ 恢复登录，恢复后停止扫码辅助进程。移除了约两小时后主动停止的循环上限，短暂断线会先尝试重连。QQ 要求验证时仍需本人操作。
 - 开启悬浮窗时预读上次选择的群。重开面板优先显示一分钟内的内存缓存并刷新，读消息与提交表情各用一个队列。贴祝不把预览写入磁盘，Linux QQ 自身仍保留本地数据。
 - 提供 15 个内置表情，新增 🥚 💩 🤡 🐷 🥵。浮窗点「＋」可输入单个 Emoji 或十进制 Unicode 编号（如 129370），点「选用」后再点消息右侧提交。可保存 12 个自定义表情，长按可移除。不支持肤色组合、旗帜或多码点拼接表情。每次点击只操作一条消息、一个表情。撤销状态按本次悬浮窗会话分别记录。不同 QQ 版本可接受的表情和数量以实际结果为准。
-- 首页「检查更新」读取 [GitHub Releases](https://github.com/DODOR-ddd/TieZhu/releases) 最近 20 个发布，含测试版。仅接受 v1.1.1-beta4 这类版本标签及对应的 TieZhu-1.1.1-beta4-arm64.apk 文件名。校验 HTTPS、长度、SHA-256、包名、版本与签名后，交由系统确认安装。发布者应沿用同一签名并递增 versionCode。
+- 首页「检查更新」读取 [GitHub Releases](https://github.com/DODOR-ddd/TieZhu/releases) 最近 20 个发布，含测试版。仅接受 v1.1.1-beta5 这类版本标签及对应的 TieZhu-1.1.1-beta5-arm64.apk 文件名。校验 HTTPS、长度、SHA-256、包名、版本与签名后，交由系统确认安装。发布者应沿用同一签名并递增 versionCode。
 - 本版已做模拟接口、登录脚本和打包检查。真实扫码、账号恢复、消息延迟和表情支持需要真机反馈。请勿提交含有登录二维码、账号令牌或群消息的截图。
+
+## beta5 诊断和安装修复
+
+- 安装初期尚未生成 supervisor 日志会显示「尚未生成」，诊断页在后台读取日志末尾，避免加载整个大文件。配置文件正文不再进入诊断报告，复制前仍应核对账号及个人信息。
+- Ubuntu 软件索引更新使用 15 秒连接/读取超时、一次重试以及每镜像约 3 分钟的总时限。主源失败自动切换清华镜像，双源失败时明确提示换网络后重试。Ubuntu 签名验证保留。已经安装好的环境不需要重新更新索引。
+- 真机遇到索引等待时可先查看诊断信息，不需要清除数据。模拟测试只能验证超时切换逻辑，真实源的速度取决于手机网络。
 
 ## 下载
 
-[下载 beta4 ARM64 APK](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.1.1-beta4/TieZhu-1.1.1-beta4-arm64.apk) · [完整源码与构建依赖](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.1.1-beta4/TieZhu-1.1.1-beta4-source.zip)
+[下载 beta5 ARM64 APK](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.1.1-beta5/TieZhu-1.1.1-beta5-arm64.apk) · [完整源码与构建依赖](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.1.1-beta5/TieZhu-1.1.1-beta5-source.zip)
 
-APK SHA-256 `91d9c7a619b8830bbf686b5829e2c950b0df16cd755611485219b6921d5b31c3`
+APK SHA-256 `0693c5ccbbca5a7fda7848fc258c0c549b74abd4a62235d508bc91bee5261844`
