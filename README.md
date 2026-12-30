@@ -1,10 +1,12 @@
-# 贴祝 · 非官方 1.1.1-beta5 ARM64
+# 贴祝 · 非官方 1.2.0 ARM64
 
 个人非商业实验版，使用 [NeroNet 2.3.3](https://github.com/RinkaSK/NeroNet)。本项目与腾讯、NeroNet 项目组及 Termux 均无官方关系。只在你自己的设备和账号上使用。
 
 ## 安装与使用
 
-只需要安装 TieZhu-1.1.1-beta5-arm64.apk。Android 8.0 或更高版本，64 位 ARM。建议预留 4 GB 空间并使用 Wi-Fi。如果正在使用上一版的外部 Termux 环境，先停止其中的服务，避免重复登录。新版不会访问或删除外部 Termux 文件。
+**升级注意：1.2.0 启用新签名。beta5 及更早版本无法覆盖升级，确认接受本机环境和登录状态清除后，才手动卸载旧版并安装新 APK。1.2.0 以后沿用新签名。**
+
+只需要安装 TieZhu-1.2.0-arm64.apk。Android 8.0 或更高版本，64 位 ARM。建议预留 4 GB 空间并使用 Wi-Fi。如果正在使用上一版的外部 Termux 环境，先停止其中的服务，避免重复登录。新版不会访问或删除外部 Termux 文件。
 
 1. 打开贴祝，先阅读使用须知、隐私说明和许可协议，点击「准备扫码登录」并确认。首次下载 Ubuntu 和 Linux QQ，两个安装文件合计约 240 MB，另需下载 Ubuntu 依赖。通知权限方便从通知栏停止服务。安卓 12 以上请在开发者选项里关闭「停用子进程限制」，并在电池设置里允许贴祝后台运行，否则 Linux QQ 的子进程会被系统结束。
 2. 等待本机生成 Linux QQ 登录二维码。同一部手机的 QQ 相册扫码会被拒绝；请用另一台设备（电脑/平板/手机）与手机连同一个 Wi-Fi，在浏览器打开贴祝显示的临时局域网地址显示二维码，再用手机 QQ 的相机扫码确认；也可以截图后发到自己的另一块屏幕显示，或直接用另一台设备的 QQ 相机扫手机屏幕。临时地址带随机令牌，只提供当前登录二维码，登录或停止后关闭。二维码和地址请勿转发。相关局域网地址只用于本次登录，不要把它暴露到公网。
@@ -24,7 +26,7 @@
 
 - AndroidManifest.xml、src 和 res 是安卓应用。assets/setup.sh 负责安装，assets/session.sh 负责启动、等待扫码与停止，assets/scan-qr.sh 只读取虚拟显示作为二维码识别的兜底。应用内「查看诊断信息」会汇总最近的安装、启动、QQ 输出和扫码日志并隐藏长网址和长令牌。
 - APK 内含上游完整的 NeroNet Linux ARM64 with Node 发行归档。构建时校验 SHA-256。首次安装解压后调整上层 JavaScript 的 GPU 和代理启动选项，关闭默认「#状态」自动回复。上游的 native 组件、协议、版权及第三方声明保留原样。脚本不会修改 QQ 文件。许可及隐私说明见 assets 目录内的 LICENSE、LICENSE.zh-CN.md、EULA.md、PRIVACY.md。
-- APK 不捆绑腾讯 QQ。Ubuntu Base 24.04.5 和腾讯 Linux QQ 3.2.36-55173 的 HTTPS 地址、长度和 SHA-256 在 Bootstrap.java 内固定。Ubuntu 包索引使用 Ubuntu 签名验证，镜像回退至清华镜像。若固定的发行文件下架，需要核实新版本后更新安装器。
+- APK 不捆绑腾讯 QQ。Ubuntu Base 24.04.5 和腾讯 Linux QQ 3.2.36-55173 的 HTTPS 地址、长度和 SHA-256 在 Bootstrap.java 内固定。Ubuntu 包索引使用 Ubuntu 签名验证，镜像回退至清华及中科大镜像。若固定的发行文件下架，需要核实新版本后更新安装器。
 - lib/arm64-v8a 为构建好的运行组件。vendor 内有 Termux PRoot 5.1.107.96、talloc 2.5.0 和 libandroid-shmem 0.7 对应源文件与交叉编译配置。native-build.sh 列出临时目录适配及进程清理变更。各组件按其各自许可证提供，详见 assets/COPYING.proot、assets/LICENSE.talloc、assets/LICENSE.libandroid-shmem 和 vendor 内的源码。附带 GPL-3 文本供 LGPL-3 参考。
 
 ## 从源码构建
@@ -37,16 +39,16 @@ python3 tests/check_payload.py
 bash tests/test.sh
 ```
 
-若要重新编译原生组件，设置 ANDROID_NDK_HOME 指向 NDK r27c，准备 make、GNU awk、unzip、tar、Python 3 等常用构建工具后先从干净目录执行 bash native-build.sh。默认直接使用 lib 内随附二进制。构建产物位于 out 下。首次自建会创建本地签名，或用 SIGNING_FILE 和 TIEZHU_KEYPASS 指向自己的密钥库和密码。本源码包不含发布签名私钥，自签版不能直接覆盖不同签名的安装。
+若要重新编译原生组件，设置 ANDROID_NDK_HOME 指向 NDK r27c，准备 make、GNU awk、unzip、tar、Python 3 等常用构建工具后先从干净目录执行 bash native-build.sh。默认直接使用 lib 内随附二进制。构建产物位于 out 下。正式构建须设置 SIGNING_FILE 和 TIEZHU_KEYPASS 指向 1.2.0 发布密钥库及密码。脚本固定新发布证书 SHA-256（edbfba46f424e58f23bd7d937f46f674b49ca9b8e40153f46ee1a0e8b9cc0b04），不匹配则拒绝生成正式文件名。本源码包不含私钥。设置 UNSIGNED_TEST=1 可生成仅用于静态检查的未签名 APK，不能安装。
 
 tests/test.sh 仅使用回环模拟服务，验证账号、选群和贴祝请求等。可传入两个绝对路径，分别对应 Ubuntu Base tgz 和 Linux QQ deb，额外验证哈希及解压。tests/check_payload.py 检查正式 APK、许可、原生文件、安装修改及延迟启动时的脚本行为。测试不登录真实账号。
 
-## 1.1.1-beta5 测试范围
+## 既有版本功能
 
 - 已安装的环境复用原有配置。优先等待 QQ 恢复登录，恢复后停止扫码辅助进程。移除了约两小时后主动停止的循环上限，短暂断线会先尝试重连。QQ 要求验证时仍需本人操作。
 - 开启悬浮窗时预读上次选择的群。重开面板优先显示一分钟内的内存缓存并刷新，读消息与提交表情各用一个队列。贴祝不把预览写入磁盘，Linux QQ 自身仍保留本地数据。
 - 提供 15 个内置表情，新增 🥚 💩 🤡 🐷 🥵。浮窗点「＋」可输入单个 Emoji 或十进制 Unicode 编号（如 129370），点「选用」后再点消息右侧提交。可保存 12 个自定义表情，长按可移除。不支持肤色组合、旗帜或多码点拼接表情。每次点击只操作一条消息、一个表情。撤销状态按本次悬浮窗会话分别记录。不同 QQ 版本可接受的表情和数量以实际结果为准。
-- 首页「检查更新」读取 [GitHub Releases](https://github.com/DODOR-ddd/TieZhu/releases) 最近 20 个发布，含测试版。仅接受 v1.1.1-beta5 这类版本标签及对应的 TieZhu-1.1.1-beta5-arm64.apk 文件名。校验 HTTPS、长度、SHA-256、包名、版本与签名后，交由系统确认安装。发布者应沿用同一签名并递增 versionCode。
+- 首页「检查更新」读取 [GitHub Releases](https://github.com/DODOR-ddd/TieZhu/releases) 最近 20 个发布，含测试版。仅接受 v1.2.0 这类版本标签及对应的 TieZhu-1.2.0-arm64.apk 文件名。校验 HTTPS、长度、SHA-256、包名、版本与签名后，交由系统确认安装。发布者应沿用同一签名并递增 versionCode。
 - 本版已做模拟接口、登录脚本和打包检查。真实扫码、账号恢复、消息延迟和表情支持需要真机反馈。请勿提交含有登录二维码、账号令牌或群消息的截图。
 
 ## beta5 诊断和安装修复
@@ -55,8 +57,20 @@ tests/test.sh 仅使用回环模拟服务，验证账号、选群和贴祝请求
 - Ubuntu 软件索引更新使用 15 秒连接/读取超时、一次重试以及每镜像约 3 分钟的总时限。主源失败自动切换清华镜像，双源失败时明确提示换网络后重试。Ubuntu 签名验证保留。已经安装好的环境不需要重新更新索引。
 - 真机遇到索引等待时可先查看诊断信息，不需要清除数据。模拟测试只能验证超时切换逻辑，真实源的速度取决于手机网络。
 
-## 下载
+## beta6 依赖安装优化
 
-[下载 beta5 ARM64 APK](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.1.1-beta5/TieZhu-1.1.1-beta5-arm64.apk) · [完整源码与构建依赖](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.1.1-beta5/TieZhu-1.1.1-beta5-source.zip)
+- Ubuntu 官方、清华、中科大三镜像；每个镜像先验证签名索引。下载无缓存增长 90 秒或单次超过 15 分钟则停止下载并回退。已下载缓存保留。
+- 分离 apt 下载和 dpkg 安装。下载成功后使用本地包安装，配置阶段失败不会自动中止 dpkg 并换镜像。
+- 实时显示 apt 下载或安装百分比、镜像名称、下载阶段耗时和缓存大小。缓存大小可能包含先前尝试的文件。
+- 重试时运行 dpkg 的正常配置修复，并复用已验证安装包。
+- 更新检查明确请求重新验证 GitHub API 缓存。
 
-APK SHA-256 `0693c5ccbbca5a7fda7848fc258c0c549b74abd4a62235d508bc91bee5261844`
+在真机验证前仍属于测试版本。未签名包不得作为在线更新附件发布。
+
+## 1.2.0 界面与更新
+
+- 首页分为运行状态、安装进度和工具区域，应用显示名为「贴祝」。须知、第三方许可和独立发行声明集中在关于页面。公开发行遵循 NeroNet 第 4.2 节。
+- 继承 beta6 的三镜像、超时回退、依赖缓存和实时进度。
+- 检查更新显示发行版本和体积；下载文件按内容摘要隔离，保留安全断点续传。签名、包名和版本号均须匹配。
+- 1.2.0 使用新签名。旧版不会绕过 Android 签名检查；只需进行一次用户确认的重装，后续更新需用 1.2.0 同一签名。
+- 当前仅通过主机模拟、编译与签名验证，不代表 realme 真机登录或安装已通过。
