@@ -1,12 +1,21 @@
-# 贴祝 · 非官方 1.4.1 ARM64
+# 贴祝 · 非官方 1.5.0 ARM64
 
 个人非商业实验版，使用 [NeroNet 2.3.3](https://github.com/RinkaSK/NeroNet)。本项目与腾讯、NeroNet 项目组及 Termux 均无官方关系。只在你自己的设备和账号上使用。
 
-[下载最新版](https://github.com/DODOR-ddd/TieZhu/releases/latest) · [1.4.1 安卓安装包](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.4.1/TieZhu-1.4.1-arm64.apk) · [1.4.1 应用源码及测试](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.4.1/TieZhu-1.4.1-source.zip)
+[下载最新版](https://github.com/DODOR-ddd/TieZhu/releases/latest) · [1.5.0 安卓安装包](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.5.0/TieZhu-1.5.0-arm64.apk) · [1.5.0 应用源码及测试](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.5.0/TieZhu-1.5.0-source.zip)
 
-**从 1.3.1、1.3.2 或 1.4.0 升级**　先停止服务，再点「检查更新」或下载 APK 覆盖安装。沿用原签名，请勿卸载。构建请用发布附件中的 TieZhu-1.4.1-source.zip，GitHub 自动生成的 Source code 仅含仓库快照。
+**从 1.3.1 至 1.4.2 升级**　先停止服务，再点「检查更新」或下载 APK 覆盖安装。沿用原签名，请勿卸载。构建请用发布附件中的 TieZhu-1.5.0-source.zip，GitHub 自动生成的 Source code 仅含仓库快照。
 
-## 1.4.1 常用群和表情
+## 1.5.0 滑贴
+
+- 长按消息右侧的表情，向左滑到前四枚常用表情中的任意一枚，核对昵称后松手。移出表情条再松手即可取消，默认表情保持不变。
+- 点头像只看这位群友的消息，再点头像即可恢复。重名的群友也能区分。
+- 点「自动」后每 8 秒检查一次本群新消息，点红色数字再显示。默认关闭，收起或换群即停。可在「本地试玩」里练习。
+- 更新包按版本和摘要区分。若系统安装页提示已有更高版本，请先核对本机版本。已安装 1.5.0 测试包的用户无需重复安装。
+
+![滑贴、只看 TA 与新消息提示（本地示例）](https://github.com/DODOR-ddd/TieZhu/releases/download/v1.5.0/TieZhu-1.5.0-preview.png)
+
+## 常用群和表情
 
 - 点消息右侧直接贴默认表情。临时换一枚时，点正文再选表情。点消息下方的表情可单独撤销。
 - 点「编辑表情」可调整顺序、置顶或设为默认。前四枚优先展示。保存后首页和悬浮窗共用顺序。
@@ -18,7 +27,7 @@
 
 **升级注意：1.2.0 启用新签名。beta5 及更早版本无法覆盖升级，确认接受本机环境和登录状态清除后，才手动卸载旧版并安装新 APK。1.2.0 以后沿用新签名。**
 
-只需要安装 TieZhu-1.4.1-arm64.apk。Android 8.0 或更高版本，64 位 ARM。建议预留 4 GB 空间并使用 Wi-Fi。如果正在使用上一版的外部 Termux 环境，先停止其中的服务，避免重复登录。新版不会访问或删除外部 Termux 文件。
+只需要安装 TieZhu-1.5.0-arm64.apk。Android 8.0 或更高版本，64 位 ARM。建议预留 4 GB 空间并使用 Wi-Fi。如果正在使用上一版的外部 Termux 环境，先停止其中的服务，避免重复登录。新版不会访问或删除外部 Termux 文件。
 
 1. 可先点「先试玩 · 无需登录」。正式使用时请阅读须知和许可，点「开始使用」并确认。首次安装会下载 Ubuntu、Linux QQ 及其依赖。
 2. 优先尝试恢复本机登录。若需要验证，打开 QQ 登录窗口，在 Linux QQ 中手动完成。可用方式以 QQ 当前提供的选项为准。如仅允许扫码，可选择「改用扫码登录」，用另一台设备在可信局域网打开临时地址，请勿转发地址或二维码。
